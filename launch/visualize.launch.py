@@ -8,7 +8,7 @@ from launch import LaunchDescription
 
 
 def generate_launch_description():
-    description_path = FindPackageShare("onshape_description")
+    description_path = FindPackageShare("bitty_description")
 
     tf_prefix = LaunchConfiguration("tf_prefix")
     robot_description_content = Command(

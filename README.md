@@ -1,4 +1,4 @@
-# onshape_description
+# bitty_description
 
 This repository contains a template for a ROS2 robot description package. By convention, ROS2 packages
 that exist solely to house a robot's URDF files and CAD meshes are usually titled "[robot name]_description".
@@ -20,9 +20,9 @@ This template includes the following features:
 
 The robot can be previewed in rviz2 by running this launch file:
 ```bash
-ros2 launch onshape_description visualize.launch.py
+ros2 launch bitty_description visualize.launch.py
 # optionally prefix every link/joint name:
-ros2 launch onshape_description visualize.launch.py tf_prefix:=left_
+ros2 launch bitty_description visualize.launch.py tf_prefix:=left_
 ```
 
 ### onshape-to-robot
@@ -63,7 +63,7 @@ generated; add them in a separate package.
 To use the robot in another description (for example, two copies in one scene):
 ```xml
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="scene">
-  <xacro:include filename="$(find onshape_description)/urdf/robot_macro.xacro"/>
+  <xacro:include filename="$(find bitty_description)/urdf/robot_macro.xacro"/>
   <link name="world"/>
   <xacro:robot tf_prefix="left_" parent="world">
     <origin xyz="0 0.5 0" rpy="0 0 0"/>
@@ -81,7 +81,7 @@ To regenerate them locally, run `python3 scripts/urdf_to_xacro.py`.
 
 A joint name array constant is included as a python package, which can be imported via:
 ```Python
-from onshape_description import JOINT_NAMES
+from bitty_description import JOINT_NAMES
 ```
 
 ## Usage
@@ -93,7 +93,7 @@ In order to extend from this template repository, the package name, robot name, 
 ```json
 {
   "robot_name": "robot",
-  "package_name": "onshape_description",
+  "package_name": "bitty_description",
   "assets_directory": "meshes",
   "output_filename": "robot",
   "output_format": "urdf",
@@ -104,7 +104,7 @@ In order to extend from this template repository, the package name, robot name, 
 }
 ```
 
-2. In `onshape_description/__init__.py`, specify the URDF's joint names:
+2. In `bitty_description/__init__.py`, specify the URDF's joint names:
 
 ```python
 JOINT_NAMES = [
